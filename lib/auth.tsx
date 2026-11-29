@@ -189,7 +189,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw friendlier(error);
     if (!data?.url) throw new Error('Could not reach Google. Please try again.');
 
-    const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+    const result = await WebBrowser.openAuthSessionAsync(
+      brandedAuthUrl(data.url),
+      redirectTo,
+    );
 
     // The user swiped the sheet away or tapped Cancel. Not an error — just stop.
     if (result.type !== 'success') return;
@@ -300,6 +303,40 @@ async function rememberProvider(provider: Provider, userId?: string) {
   } catch (err) {
     console.warn('[auth] could not record the sign-in method:', err);
   }
+}
+
+/**
+ * Put our own domain in front of Supabase's in the Google sign-in URL.
+ *
+ * Before opening the browser sheet, iOS shows a system prompt naming the host
+ * it is about to visit. Handing it Supabase's URL directly makes that prompt
+ * read "sadqtzcszgfbzztdwsco.supabase.co", which looks like a phishing attempt
+ * to anyone who stops to read it. iOS takes that string from the host of the
+ * URL it is given and nothing else, so swapping the host is enough: a Worker
+ * on the other end 302s straight back to the same Supabase URL. See
+ * worker-auth/src/index.ts.
+ *
+ * Nothing else about the flow changes. Google's callback still lands on the
+ * Supabase domain registered in the Google console, so no Google configuration
+ * depends on this, and the PKCE code is still exchanged here on the device.
+ *
+ * This is cosmetic, so it fails safe in every direction: if the replacement
+ * host is unset, or the URL Supabase returned is not the one we expect, the
+ * original is used unchanged. Looking slightly worse is always better than not
+ * being able to sign in at all.
+ */
+function brandedAuthUrl(original: string): string {
+  const branded = process.env.EXPO_PUBLIC_AUTH_URL?.replace(/\/+$/, '');
+  const supabase = process.env.EXPO_PUBLIC_SUPABASE_URL?.replace(/\/+$/, '');
+
+  if (!branded || !supabase) return original;
+
+  // Only rewrite a URL that starts with exactly the origin we expect, and only
+  // where the next character begins the path. Without that second check a
+  // lookalike host would also match.
+  if (!original.startsWith(supabase + '/')) return original;
+
+  return branded + original.slice(supabase.length);
 }
 
 /** Pull one query parameter out of a redirect URL, without needing a URL polyfill. */

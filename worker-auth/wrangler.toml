@@ -1,0 +1,26 @@
+# Notice Explore — Auth Worker
+#
+# See src/index.ts for what this does and why it is separate from worker/.
+
+name = "notice-explore-auth"
+main = "src/index.ts"
+compatibility_date = "2026-11-23"
+
+[observability]
+enabled = true
+
+# Not a secret: this same URL ships inside the app as EXPO_PUBLIC_SUPABASE_URL.
+# It lives here rather than in the code so that changing the Supabase project
+# is a config change with a visible diff, not a code edit.
+[vars]
+SUPABASE_URL = "https://sadqtzcszgfbzztdwsco.supabase.co"
+
+# custom_domain = true makes wrangler create the DNS record and issue the
+# certificate on deploy, so the hostname is part of this file rather than
+# something clicked into the dashboard and forgotten.
+#
+# Requires the API token to carry Workers Scripts: Edit, Workers Routes: Edit,
+# Zone: Read and DNS: Edit for noticeexplore.app.
+[[routes]]
+pattern = "auth.noticeexplore.app"
+custom_domain = true
