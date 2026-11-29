@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice Explore</title>
+<meta name="description" content="Notice Explore saves the places you want to visit, in your own words — then tells you when you're nearby.">
+<link rel="icon" href="logo.png">
+<!--
+  STAND-IN FONT. Tris asked for Safira March for the wordmark. It is a Din
+  Studio commercial face, is not on Google Fonts, and the freely circulating
+  copies are personal-use only — so it cannot be served from here without a
+  licence that explicitly covers webfont use.
+
+  Playfair Display is the placeholder: same high-contrast elegant serif
+  register, free to serve. Replace this with an SVG wordmark exported from
+  the licensed font when one is available, which also avoids ever shipping
+  the font file itself.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2D5A30;
+    --sage:   #6B8F6E;
+    --mist:   #F0F4EF;
+    --ink:    #0F1A0F;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 1.25rem 3rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--mist);
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+  }
+  main {
+    max-width: 32rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .logo {
+    width: min(26rem, 82vw);
+    height: auto;
+    display: block;
+    margin: 0 auto 2rem;
+  }
+
+  h1 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0 0 1.25rem;
+    color: var(--forest);
+    letter-spacing: .005em;
+  }
+
+  .line {
+    font-size: 1.7rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.5rem;
+  }
+
+  .explainer {
+    font-size: 1.05rem;
+    margin: 0 auto;
+    max-width: 26rem;
+    color: #354334;
+  }
+
+  a { color: var(--forest); }
+
+  .status {
+    margin-top: 3rem;
+    font-size: .95rem;
+    color: var(--sage);
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #d8e2d6;
+    color: var(--sage);
+    font-size: .85rem;
+  }
+  footer a { color: var(--sage); }
+
+  @media (max-width: 30rem) {
+    .line { font-size: 1.45rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <img class="logo" src="logo.png" alt="Notice Explore">
+
+  <h1>Notice Explore</h1>
+
+  <p class="line">Save it. Forget it. Explore.</p>
+
+  <p class="explainer">
+    Notice Explore saves the places you want to visit, in your own words —
+    then tells you when you&rsquo;re nearby.
+  </p>
+
+  <p class="status">
+    In TestFlight. To try it, email
+    <a href="mailto:support@noticeexplore.app">support@noticeexplore.app</a>.
+  </p>
+
+  <footer>
+    <a href="privacy.html">Privacy policy</a> ·
+    <a href="mailto:support@noticeexplore.app">support@noticeexplore.app</a>
+  </footer>
+
+</main>
+</body>
+</html>
